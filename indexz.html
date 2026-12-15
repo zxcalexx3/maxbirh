@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>З днем народження, Максиме!</title>
+<meta name="claude:search" content="Жартівлива святкова листівка для Максима. На пляжі четверо мультяшних накачаних качків показують м'язи навколо великої таблички «З днем народження, Максим». Анімація, конфеті по кліку. Схоже на мем-привітання.">
+<style>
+:root{--bg:#fff7e6;--ink:#2b2b2b;--btn:#ff5a36;--btnt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d2a;--ink:#f4f1ea;--btn:#ff7a59;--btnt:#1b1d2a}}
+:root[data-theme="dark"]{--bg:#1b1d2a;--ink:#f4f1ea;--btn:#ff7a59;--btnt:#1b1d2a}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,6vw,2.2rem);margin:8px 0}
+svg{width:100%;height:auto;border-radius:16px;display:block}
+button{margin:16px 0;padding:12px 24px;font-size:1.1rem;font-weight:700;border:0;border-radius:999px;background:var(--btn);color:var(--btnt);cursor:pointer}
+.sign{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite}
+.wave{animation:wave 3s linear infinite}
+@keyframes sway{50%{transform:rotate(2deg)}}
+@keyframes wave{50%{transform:translateX(-14px)}}
+#c{position:fixed;inset:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.sign,.wave{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>🎉 З днем народження, Максиме! 🎉</h1>
+<svg id="s" viewBox="0 0 400 300" role="img" aria-label="Четверо мультяшних качків на пляжі навколо таблички З днем народження Максим">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ec6ff"/><stop offset="1" stop-color="#d6f0ff"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#sky)"/>
+<circle cx="350" cy="40" r="24" fill="#ffd93b"/>
+<rect y="140" width="400" height="60" fill="#2aa7d8"/>
+<g class="wave"><path d="M-20 150q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/></g>
+<rect y="195" width="400" height="105" fill="#f2d49b"/>
+<g class="sign">
+<rect x="195" y="100" width="10" height="100" fill="#8a5a2b"/>
+<rect x="115" y="22" width="170" height="86" rx="10" fill="#fff" stroke="#8a5a2b" stroke-width="5"/>
+<text x="200" y="50" text-anchor="middle" font-size="15" font-weight="800" fill="#d6336c" font-family="system-ui,sans-serif">З ДНЕМ НАРОДЖЕННЯ</text>
+<text x="200" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#1971c2" font-family="system-ui,sans-serif">МАКСИМ!</text>
+</g>
+<g id="g"></g>
+</svg>
+<button id="b">Святкуємо! 🎈</button>
+<p>Бажаю сили, як у цієї команди, і пляжного настрою цілий рік 💪🏖️</p>
+</main>
+<canvas id="c"></canvas>
+<script>
+(function(){
+function guy(cx,by,s,skin,sh,d){
+var t='translate('+(cx-200*s)+' '+(by-275*s)+') scale('+s+')',l='rgba(0,0,0,.25)',
+f='class="flex" style="animation-delay:'+d+'s"';
+return '<g transform="'+t+'">'+
+'<rect x="165" y="215" width="30" height="60" rx="10" fill="'+skin+'"/><rect x="205" y="215" width="30" height="60" rx="10" fill="'+skin+'"/>'+
+'<path d="M158 195h84l8 40h-45l-5-14-5 14h-45z" fill="'+sh+'"/>'+
+'<path d="M135 105q65-25 130 0l-12 95h-106z" fill="'+skin+'"/>'+
+'<path d="M200 118v70M170 140q15 10 30 0M200 140q15 10 30 0M175 165h50" stroke="'+l+'" stroke-width="3" fill="none"/>'+
+'<g '+f+'><circle cx="122" cy="130" r="26" fill="'+skin+'"/></g><rect x="100" y="150" width="20" height="45" rx="9" fill="'+skin+'"/>'+
+'<path d="M285 108q22-30 8-62" stroke="'+skin+'" stroke-width="22" stroke-linecap="round" fill="none"/>'+
+'<g '+f+'><circle cx="278" cy="125" r="28" fill="'+skin+'"/></g><circle cx="293" cy="42" r="12" fill="'+skin+'"/>'+
+'<circle cx="200" cy="80" r="30" fill="'+skin+'"/><path d="M171 72q29-34 58 0q-10-8-29-8t-29 8z" fill="#1a1a1a"/>'+
+'<rect x="178" y="74" width="18" height="12" rx="5" fill="#111"/><rect x="204" y="74" width="18" height="12" rx="5" fill="#111"/><path d="M196 79h8" stroke="#111" stroke-width="3"/>'+
+'<path d="M184 98q16 12 32 0" stroke="#fff" stroke-width="3" fill="none"/></g>';
+}
+document.getElementById('g').innerHTML=
+guy(48,292,.56,'#6b4226','#ff5a36',0)+guy(140,296,.56,'#8d5524','#2f9e44',.3)+
+guy(260,296,.56,'#5a3825','#7048e8',.6)+guy(352,292,.56,'#7a4a2b','#f59f00',.9);
+var c=document.getElementById('c'),x=c.getContext('2d'),p=[],run=false;
+function size(){c.width=innerWidth;c.height=innerHeight}
+size();addEventListener('resize',size);
+function go(){
+for(var i=0;i<140;i++)p.push({x:Math.random()*c.width,y:-20-Math.random()*200,vx:Math.random()*2-1,vy:2+Math.random()*3,s:5+Math.random()*6,h:Math.random()*360});
+if(!run){run=true;step()}
+}
+function step(){
+x.clearRect(0,0,c.width,c.height);
+p=p.filter(function(q){return q.y<c.height+20});
+p.forEach(function(q){q.x+=q.vx;q.y+=q.vy;x.fillStyle='hsl('+q.h+',90%,55%)';x.fillRect(q.x,q.y,q.s,q.s)});
+if(p.length)requestAnimationFrame(step);else run=false;
+}
+document.getElementById('b').addEventListener('click',go);
+setTimeout(go,400);
+})();
+</script>
+</body>
+</html>
